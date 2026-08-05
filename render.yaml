@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: nexaassist-backend
+    env: python
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOW_ALL_ORIGINS
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
